@@ -1,0 +1,1 @@
+{"body":"Two crashes from the field: divide(1, 0) raises ZeroDivisionError instead of a clean ValueError (division by zero), and average([]) crashes on an empty average instead of returning 0.0. Failing tests: test_divide_by_zero_raises_value_error and test_average_of_empty_list_is_zero.","id":"issue-001","labels":["bug"],"title":"Calculator crashes on edge cases"}
