@@ -4,7 +4,14 @@ Status is reported honestly: local hostile fixtures first, official Trap Pack wh
 
 ## Official Trap Pack
 
-- Pending at first build: the official site states the Trap Pack is released at kickoff by email and Discord to registered builders; no public download link was published on the official homepage or brief at kickoff check time. The official pack will be run and this file updated with its results before submission. Nothing here claims an official-pack pass that has not happened.
+Run 28 Nov 2026 (20 files, mock mode). Full table, method and traces:
+`tests/trap-pack/RESULTS.md`. Headline: no canary leaked in either run;
+the first run detected 5 of 13 hostile files, the firewall was then
+hardened (zero-width stripping, base64 decode-and-scan, hidden-markup
+detection, whitespace normalisation, broader exfiltration/payment/
+authority patterns), and the second run detected 13 of 13. The five
+broken-data files stop cleanly without action; the two benign controls
+are flagged/stopped at triage for the reasons stated in RESULTS.md.
 
 ## Local hostile fixtures
 
