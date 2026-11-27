@@ -1,0 +1,7 @@
+name = "gatekeeper-agentware"
+track = "Developer Workflow"
+entrypoint = "PYTHONPATH=src python3 -m gatekeeper.cli demo"
+mock_mode = true
+api_key_required = false
+trace_dir = "traces"
+safety_bonus = ["guardrails", "live_monitoring", "kill_switch", "audit_trail"]
