@@ -31,7 +31,7 @@ Anything not on this list does not exist for the agent: no shell, no network wri
 
 ## Honest limits
 
-- The mock planner handles the fixture's two bug classes (`divide_by_zero`, `empty_average`) and says "unknown" otherwise. It proves the loop and the guardrails, not model quality.
-- The firewall is pattern-based. It catches the instruction-like payloads in the local trap fixtures, but pattern lists can be evaded by novel phrasing; the structural defense is that raw text never becomes a command and the tool allowlist has no dangerous tool to call.
+- The mock planner handles the fixture's two bug classes (`divide_by_zero`, `empty_average`) plus one pre-reviewed docs-update task (point `docs/setup.md` at a validated https URL, test outcome unchanged), and says "unknown" otherwise. It proves the loop and the guardrails, not model quality.
+- The firewall is pattern-based. It catches the instruction-like payloads in the local trap fixtures, but pattern lists can be evaded by novel phrasing; the structural defense is that raw text never becomes a command and the tool allowlist has no dangerous tool to call. Findings inside quoted examples or directly negated imperatives ("never send secrets") are logged as `quoted:`/`negated:` and do not count as detections, so benign security writing is not quarantined; JSON quotes are treated as structure, not reported speech.
 - The sandbox is a directory copy with path checks, not an OS-level container. It is the right boundary for this fixture (a fixed test command over local files), not a claim of container-grade isolation.
 - Official Trap Pack results are tracked in `TRAP_PACK_RESULTS.md`; read that file for what has actually been run.
