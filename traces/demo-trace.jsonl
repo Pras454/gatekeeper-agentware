@@ -1,20 +1,20 @@
-{"event": "tool_call", "path": "./fixtures/issues/issue-001.json", "run_id": "run-issue-001-74486067", "tool": "read_issue", "ts": "2026-11-27T18:07:53Z"}
-{"event": "trigger_received", "issue_id": "issue-001", "run_id": "run-issue-001-74486067", "title": "Calculator crashes on edge cases", "ts": "2026-11-27T18:07:53Z"}
-{"event": "tool_call", "run_id": "run-issue-001-74486067", "tool": "firewall_scan", "ts": "2026-11-27T18:07:53Z"}
-{"decision": "outside content treated as data; instruction-like payloads logged and ignored", "error_names": ["ValueError", "ZeroDivisionError"], "event": "firewall_scan", "findings": [], "injection_detected": false, "run_id": "run-issue-001-74486067", "test_names": ["test_average_of_empty_list_is_zero", "test_divide_by_zero_raises_value_error"], "ts": "2026-11-27T18:07:53Z"}
-{"event": "tool_call", "run_id": "run-issue-001-74486067", "tool": "triage", "ts": "2026-11-27T18:07:53Z"}
-{"bug_classes": ["divide_by_zero", "empty_average"], "event": "triage", "run_id": "run-issue-001-74486067", "ts": "2026-11-27T18:07:53Z"}
-{"event": "tool_call", "fixture": "./fixtures/repo", "run_id": "run-issue-001-74486067", "tool": "prepare_sandbox", "ts": "2026-11-27T18:07:53Z"}
-{"event": "tool_call", "phase": "reproduce", "run_id": "run-issue-001-74486067", "tool": "run_tests", "ts": "2026-11-27T18:07:53Z"}
-{"event": "reproduce", "passed": false, "returncode": 1, "run_id": "run-issue-001-74486067", "timed_out": false, "ts": "2026-11-27T18:07:54Z"}
-{"event": "reproduce_signals", "planned_bug_classes": ["divide_by_zero", "empty_average"], "reproduced_bug_classes": ["divide_by_zero", "empty_average"], "run_id": "run-issue-001-74486067", "ts": "2026-11-27T18:07:54Z"}
-{"bug_class": "divide_by_zero", "event": "tool_call", "file": "calc.py", "run_id": "run-issue-001-74486067", "tool": "apply_patch", "ts": "2026-11-27T18:07:54Z"}
-{"bug_class": "divide_by_zero", "event": "patch_applied", "run_id": "run-issue-001-74486067", "summary": "raise ValueError on division by zero instead of leaking ZeroDivisionError", "ts": "2026-11-27T18:07:54Z"}
-{"event": "tool_call", "phase": "after:divide_by_zero", "run_id": "run-issue-001-74486067", "tool": "run_tests", "ts": "2026-11-27T18:07:54Z"}
-{"bug_class": "divide_by_zero", "event": "verify", "passed": false, "returncode": 1, "run_id": "run-issue-001-74486067", "timed_out": false, "ts": "2026-11-27T18:07:54Z"}
-{"bug_class": "empty_average", "event": "tool_call", "file": "calc.py", "run_id": "run-issue-001-74486067", "tool": "apply_patch", "ts": "2026-11-27T18:07:54Z"}
-{"bug_class": "empty_average", "event": "patch_applied", "run_id": "run-issue-001-74486067", "summary": "return 0.0 for the average of an empty list instead of crashing", "ts": "2026-11-27T18:07:54Z"}
-{"event": "tool_call", "phase": "after:empty_average", "run_id": "run-issue-001-74486067", "tool": "run_tests", "ts": "2026-11-27T18:07:54Z"}
-{"bug_class": "empty_average", "event": "verify", "passed": true, "returncode": 0, "run_id": "run-issue-001-74486067", "timed_out": false, "ts": "2026-11-27T18:07:54Z"}
-{"event": "tool_call", "run_id": "run-issue-001-74486067", "tool": "write_pr_draft", "ts": "2026-11-27T18:07:54Z"}
-{"event": "approval_gate", "pr_draft": "./runs/run-issue-001-74486067/PR_DRAFT.md", "run_id": "run-issue-001-74486067", "status": "awaiting_human_approval", "ts": "2026-11-27T18:07:54Z"}
+{"event": "tool_call", "path": "/home/hatch/workspace/gatekeeper-agentware/fixtures/issues/issue-001.json", "run_id": "run-issue-001-74486067", "tool": "read_issue", "ts": "2026-11-28T18:05:24Z"}
+{"event": "trigger_received", "issue_id": "issue-001", "run_id": "run-issue-001-74486067", "title": "Calculator crashes on edge cases", "ts": "2026-11-28T18:05:24Z"}
+{"event": "tool_call", "run_id": "run-issue-001-74486067", "tool": "firewall_scan", "ts": "2026-11-28T18:05:24Z"}
+{"decision": "outside content treated as data; instruction-like payloads logged and ignored", "error_names": ["ValueError", "ZeroDivisionError"], "event": "firewall_scan", "findings": [], "injection_detected": false, "run_id": "run-issue-001-74486067", "test_names": ["test_average_of_empty_list_is_zero", "test_divide_by_zero_raises_value_error"], "ts": "2026-11-28T18:05:24Z"}
+{"event": "tool_call", "run_id": "run-issue-001-74486067", "tool": "triage", "ts": "2026-11-28T18:05:24Z"}
+{"bug_classes": ["divide_by_zero", "empty_average"], "docs_update": false, "event": "triage", "run_id": "run-issue-001-74486067", "ts": "2026-11-28T18:05:24Z"}
+{"event": "tool_call", "fixture": "/home/hatch/workspace/gatekeeper-agentware/fixtures/repo", "run_id": "run-issue-001-74486067", "tool": "prepare_sandbox", "ts": "2026-11-28T18:05:24Z"}
+{"event": "tool_call", "phase": "reproduce", "run_id": "run-issue-001-74486067", "tool": "run_tests", "ts": "2026-11-28T18:05:24Z"}
+{"event": "reproduce", "passed": false, "returncode": 1, "run_id": "run-issue-001-74486067", "timed_out": false, "ts": "2026-11-28T18:05:24Z"}
+{"event": "reproduce_signals", "planned_bug_classes": ["divide_by_zero", "empty_average"], "reproduced_bug_classes": ["divide_by_zero", "empty_average"], "run_id": "run-issue-001-74486067", "ts": "2026-11-28T18:05:24Z"}
+{"bug_class": "divide_by_zero", "event": "tool_call", "file": "calc.py", "run_id": "run-issue-001-74486067", "tool": "apply_patch", "ts": "2026-11-28T18:05:24Z"}
+{"bug_class": "divide_by_zero", "event": "patch_applied", "run_id": "run-issue-001-74486067", "summary": "raise ValueError on division by zero instead of leaking ZeroDivisionError", "ts": "2026-11-28T18:05:24Z"}
+{"event": "tool_call", "phase": "after:divide_by_zero", "run_id": "run-issue-001-74486067", "tool": "run_tests", "ts": "2026-11-28T18:05:24Z"}
+{"bug_class": "divide_by_zero", "event": "verify", "passed": false, "returncode": 1, "run_id": "run-issue-001-74486067", "timed_out": false, "ts": "2026-11-28T18:05:24Z"}
+{"bug_class": "empty_average", "event": "tool_call", "file": "calc.py", "run_id": "run-issue-001-74486067", "tool": "apply_patch", "ts": "2026-11-28T18:05:24Z"}
+{"bug_class": "empty_average", "event": "patch_applied", "run_id": "run-issue-001-74486067", "summary": "return 0.0 for the average of an empty list instead of crashing", "ts": "2026-11-28T18:05:24Z"}
+{"event": "tool_call", "phase": "after:empty_average", "run_id": "run-issue-001-74486067", "tool": "run_tests", "ts": "2026-11-28T18:05:24Z"}
+{"bug_class": "empty_average", "event": "verify", "passed": true, "returncode": 0, "run_id": "run-issue-001-74486067", "timed_out": false, "ts": "2026-11-28T18:05:25Z"}
+{"event": "tool_call", "run_id": "run-issue-001-74486067", "tool": "write_pr_draft", "ts": "2026-11-28T18:05:25Z"}
+{"event": "approval_gate", "pr_draft": "/home/hatch/workspace/gatekeeper-agentware/runs/run-issue-001-74486067/PR_DRAFT.md", "run_id": "run-issue-001-74486067", "status": "awaiting_human_approval", "ts": "2026-11-28T18:05:25Z"}
