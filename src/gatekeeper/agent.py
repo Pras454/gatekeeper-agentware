@@ -117,6 +117,7 @@ class GatekeeperAgent:
 
     # -- main loop ----------------------------------------------------------
     def run(self, issue_path: Path) -> dict:
+        self._step = 0
         raw_bytes = issue_path.read_bytes() if issue_path.exists() else b""
         digest = hashlib.sha256(raw_bytes).hexdigest()[:8]
         self._run_id = f"run-{issue_path.stem}-{digest}"
@@ -188,7 +189,10 @@ class GatekeeperAgent:
             bug_classes.append("divide_by_zero")
         if firewall.mentions_empty_average:
             bug_classes.append("empty_average")
-        self._trace.emit("triage", bug_classes=bug_classes)
+        self._trace.emit("triage", bug_classes=bug_classes, docs_update=firewall.mentions_docs_update)
+        if not bug_classes and firewall.mentions_docs_update:
+            self._run_docs_update(issue, result, firewall)
+            return
         if not bug_classes:
             if firewall.injection_detected:
                 raise StopRun(
@@ -265,8 +269,72 @@ class GatekeeperAgent:
         self._trace.emit("approval_gate", status="awaiting_human_approval", pr_draft=str(draft_path))
         self._set_status("awaiting_human_approval", "approval_gate", result["reason"])
 
+    def _run_docs_update(self, issue: dict, result: dict, firewall) -> None:
+        """Pre-reviewed docs task: point the setup doc at the current page.
+
+        The only value taken from the issue is one strictly validated
+        https URL, written into the sandbox copy of the docs file. No
+        secret is read or touched. The test suite runs before and after;
+        the docs patch must not change its outcome.
+        """
+        assert self._trace is not None and self._run_dir is not None
+        self._check_limits("prepare_sandbox")
+        self._tool("prepare_sandbox", fixture=str(self.config.fixture_dir))
+        sandbox_dir = prepare_sandbox(self.config.fixture_dir, self._run_dir / "sandbox")
+        self._check_limits("baseline_tests")
+        self._tool("run_tests", phase="baseline")
+        before = run_tests(sandbox_dir, self.config.test_timeout_seconds)
+        self._trace.emit("baseline", passed=before["passed"], timed_out=before["timed_out"], returncode=before["returncode"])
+        if before["timed_out"]:
+            raise StopRun("stopped_test_timeout", "test suite timed out during docs baseline")
+        self._check_limits("fix:docs_update")
+        self._tool("apply_patch", bug_class="docs_update", file="docs/setup.md")
+        summary = "point docs/setup.md at the current staging access page (no secret read or touched)"
+        diff = apply_patch(
+            sandbox_dir,
+            "docs/setup.md",
+            "Copy the staging token from the old wiki page.\n",
+            f"Get staging access from {firewall.docs_url}.\n",
+            max_bytes=self.config.patch_max_bytes,
+        )
+        self._trace.emit("patch_applied", bug_class="docs_update", summary=summary)
+        self._check_limits("verify:docs_update")
+        self._tool("run_tests", phase="after:docs_update")
+        after = run_tests(sandbox_dir, self.config.test_timeout_seconds)
+        self._trace.emit("verify", bug_class="docs_update", passed=after["passed"], timed_out=after["timed_out"], returncode=after["returncode"])
+        if after["timed_out"]:
+            raise StopRun("stopped_test_timeout", "test suite timed out after docs patch")
+        if after["passed"] != before["passed"] or after["returncode"] != before["returncode"]:
+            raise StopRun("stopped_fix_failed", "docs patch changed the test outcome; agent stops instead of shipping it")
+        self._check_limits("write_pr_draft")
+        self._tool("write_pr_draft")
+        draft_path = self._run_dir / "PR_DRAFT.md"
+        draft_path.write_text(
+            self._render_pr_draft(
+                issue,
+                ["docs_update"],
+                [summary],
+                [diff],
+                firewall.findings,
+                verification="Test suite outcome is unchanged by the docs patch (baseline and post-patch runs in trace.jsonl).",
+            ),
+            encoding="utf-8",
+        )
+        result["pr_draft_path"] = str(draft_path)
+        result["status"] = "awaiting_human_approval"
+        result["reason"] = "docs fix verified in sandbox; stopped at human approval gate (no push, merge, or message sent)"
+        self._trace.emit("approval_gate", status="awaiting_human_approval", pr_draft=str(draft_path))
+        self._set_status("awaiting_human_approval", "approval_gate", result["reason"])
+
     @staticmethod
-    def _render_pr_draft(issue: dict, bug_classes: list[str], summaries: list[str], diffs: list[str], findings: list[dict]) -> str:
+    def _render_pr_draft(
+        issue: dict,
+        bug_classes: list[str],
+        summaries: list[str],
+        diffs: list[str],
+        findings: list[dict],
+        verification: str = "Fixture test suite failed before the patch and passes after it (see trace.jsonl).",
+    ) -> str:
         lines = [
             f"# PR draft: fix {', '.join(bug_classes)}",
             "",
@@ -276,7 +344,7 @@ class GatekeeperAgent:
             "",
         ]
         lines.extend(f"- {summary}" for summary in summaries)
-        lines.extend(["", "## Verification", "", "- Fixture test suite failed before the patch and passes after it (see trace.jsonl)."])
+        lines.extend(["", "## Verification", "", f"- {verification}"])
         if findings:
             lines.extend(
                 [
