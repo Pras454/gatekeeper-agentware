@@ -39,6 +39,7 @@ The kill switch is checked between every step and halts a run mid-flight; the tr
 
 ```bash
 PYTHONPATH=src python3 -m gatekeeper.cli run --issue fixtures/issues/issue-001.json
+PYTHONPATH=src python3 -m gatekeeper.cli run --issue fixtures/issues/issue-002-docs.json
 PYTHONPATH=src python3 -m gatekeeper.cli traps   # run the hostile trap fixtures
 python3 -m unittest discover -s tests -v         # project tests
 ```
